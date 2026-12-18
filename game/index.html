@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEGA MENDUNG — duel sulam batik: 48 kartu, 4 motif, 12 combo, 3 rival</title>
+<meta name="description" content="A batik stitching card duel. Place one motif card on the shared 3x3 cloth each turn: finish your named combo or block the rival's telegraphed pattern. Counter wheel, thread resource, 3 rival weavers, 5-cloth campaign with drafts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232b5ea7' d='M10 62a22 17 0 0 1 40-8a24 18 0 0 1 40 4a16 13 0 0 1 2 24H14a14 12 0 0 1-4-20Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">MEGA MENDUNG</div>
+      <div class="brand-sub">duel sulam batik</div>
+    </div>
+    <div id="cloth-banner">
+      <div id="cloth-name">Kain Pertama</div>
+      <div id="campaign-strip" aria-label="campaign progress"></div>
+    </div>
+    <div id="scoreboard">
+      <div class="score-side score-you">
+        <span class="score-label">YOU</span>
+        <span class="score-value" id="score-you">0</span>
+      </div>
+      <div class="score-vs">vs</div>
+      <div class="score-side score-rival">
+        <span class="score-label" id="rival-score-label">RIVAL</span>
+        <span class="score-value" id="score-rival">0</span>
+      </div>
+      <div id="thread-box" title="Benang (thread): strong cards eat it, combos stitch it back">
+        <span class="thread-label">● BENANG</span>
+        <span id="thread-pips"></span>
+        <span id="thread-count">3/6</span>
+      </div>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-hint" type="button" title="Show the best stitch and why (H)">💡 Hint</button>
+      <button id="btn-undo" type="button" title="Undo your last stitch (U)">↩ Undo</button>
+      <button id="btn-codex" type="button" title="The 12 named combos (C)">📖 Combos</button>
+      <button id="btn-sound" type="button" title="Sound on/off (M)">🔊</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <aside id="left-panel">
+      <section id="rival-panel">
+        <div id="rival-head"></div>
+        <div id="rival-hand" aria-label="rival hand"></div>
+        <div id="intent-panel" aria-live="polite"></div>
+      </section>
+      <section id="wheel-panel"></section>
+    </aside>
+
+    <section id="centre-panel">
+      <div id="turn-banner">Your stitch</div>
+      <div id="cloth-board" aria-label="shared 3 by 3 cloth"></div>
+      <div id="hint-line" aria-live="polite"></div>
+    </section>
+
+    <aside id="right-panel">
+      <section id="combo-panel">
+        <h2>12 COMBO BERNAMA</h2>
+        <div id="combo-list"></div>
+      </section>
+      <section id="log-panel">
+        <h2>STITCH LOG</h2>
+        <ol id="stitch-log"></ol>
+      </section>
+      <section id="gift-panel"></section>
+    </aside>
+  </main>
+
+  <section id="hand-row">
+    <div id="deck-pile" title="The 48-card deck">
+      <div class="deck-stack"></div>
+      <div id="deck-count">48</div>
+      <div class="deck-label">DECK</div>
+    </div>
+    <div id="your-hand" aria-label="your hand"></div>
+    <div id="hand-help">
+      <div class="hand-help-title">HOW TO STITCH</div>
+      <p>Pick a card, then a glowing cell on the shared cloth.</p>
+      <p>Finish your <b>combo</b> — or block the rival’s <b>telegraphed plan</b>. One card cannot do both.</p>
+      <p>Keys: <b>1–6</b> card · <b>Q W E / A S D / Z X C</b> cell · <b>H</b> hint · <b>U</b> undo</p>
+    </div>
+  </section>
+
+  <footer id="scale-footer">48 kartu · 4 motif counter wheel · 12 combo bernama · 3 rival AI · 5 kain campaign · draft antar ronde</footer>
+
+  <div id="overlay" hidden></div>
+  <div id="toast" hidden></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
